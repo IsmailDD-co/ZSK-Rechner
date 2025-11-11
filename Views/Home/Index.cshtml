@@ -1,0 +1,47 @@
+﻿@model IEnumerable<ZSK.Models.Tier>
+
+    @{
+    ViewData["Title"] = "ZSK Rechner";
+    }
+
+    <div class="container mt-4">
+
+        <div class="text-center mb-4">
+            <img src="~/images/logo_zsk.png" alt="ZSK Logo" class="logo-center-img" style="max-height: 400px;">
+            <h2 class="mt-3 fw-bold text-primary">Willkommen bei Ziegen-Schafe-Kuh Rechner</h2>
+        </div>
+
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-success text-white fw-bold">
+                Aktuelle Tierpreise
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-hover align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tier</th>
+                            <th>Wert in Euro (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.WertInEuro.ToString("C")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="@Url.Action("TiereZuEuro", "Berechnung")" class="btn btn-primary btn-lg me-2">
+                Tiere ⇒ Euro
+            </a>
+            <a href="@Url.Action("EuroZuTiere", "Berechnung")" class="btn btn-outline-primary btn-lg">
+                Euro ⇒ Tiere
+            </a>
+        </div>
+    </div>

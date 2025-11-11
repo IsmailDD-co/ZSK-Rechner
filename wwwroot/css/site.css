@@ -1,0 +1,881 @@
+/* ===== ALLGEMEINE STYLES ===== */
+
+/* Body: Der gesamte Seiteninhalt */
+body {
+    padding-bottom: 40px; /* Abstand unten, damit der Footer nicht am Rand klebt */
+    background-color: #e8dcc8; /* Beige Hintergrundfarbe */
+    font-family: Arial, sans-serif; /* Schriftart */
+    margin: 0; /* Kein Außenabstand */
+}
+
+/* ===== NAVIGATION (HEADER) ===== */
+
+/* Die gesamte Navigationsleiste */
+.navbar {
+    background-color: #f4b882 !important; /* Orange Hintergrund */
+    padding: 0.75rem 1.5rem; /* Mehr Innenabstand für größeres Logo */
+    border: none; /* Kein Rahmen */
+}
+
+    /* Der Container innerhalb der Navbar - WICHTIG für die Ausrichtung */
+    .navbar .container-fluid {
+        display: flex; /* Flexbox aktivieren */
+        align-items: center; /* Alle Elemente vertikal zentrieren */
+        justify-content: flex-start; /* Alles beginnt links */
+        gap: 1.5rem; /* Abstand zwischen Logo+Text und Navigation */
+    }
+
+/* Logo und Firmenname zusammen */
+.navbar-brand {
+    color: #000 !important; /* Schwarze Schrift */
+    text-decoration: none; /* Kein Unterstrich beim Link */
+    font-weight: 700; /* Fettgedruckt */
+    font-size: 1rem; /* Etwas größere Schrift */
+    line-height: 1.2; /* Zeilenhöhe */
+    display: flex; /* Flexbox für Logo und Text nebeneinander */
+    flex-direction: row; /* Horizontal (Logo links, Text rechts) */
+    align-items: center; /* Vertikal zentrieren */
+    gap: 15px; /* Abstand zwischen Logo und Text */
+    margin-right: 0; /* Kein Abstand rechts */
+}
+
+    /* Hover-Effekt: Wenn man mit der Maus über den Link fährt */
+    .navbar-brand:hover {
+        color: #000 !important;
+        text-decoration: none;
+    }
+
+/* Das Logo-Bild - JETZT GRÖßER */
+.logo-img {
+    height: 70px; /* Größeres Logo: 70px statt 50px */
+    width: auto; /* Breite automatisch berechnen (behält Seitenverhältnis) */
+    flex-shrink: 0; /* Logo wird nicht verkleinert */
+}
+
+/* Container für den Firmenname (2 Zeilen) - RECHTS NEBEN DEM LOGO */
+.brand-text-wrapper {
+    display: flex; /* Flexbox-Layout */
+    flex-direction: column; /* Untereinander anordnen */
+    line-height: 1.2; /* Zeilenhöhe */
+    justify-content: center; /* Vertikal zentrieren */
+}
+
+/* Beide Zeilen des Firmennamens */
+.brand-line-1,
+.brand-line-2 {
+    display: block; /* Jede Zeile als Block */
+    white-space: nowrap; /* Kein Zeilenumbruch */
+    font-size: 1rem; /* Etwas größere Schrift */
+}
+
+/* Die Navigations-Liste (ul) - DIREKT NEBEN DEM TEXT */
+.navbar .nav-link {
+    display: flex !important; /* Horizontal anordnen */
+    flex-direction: row !important; /* Nebeneinander */
+    align-items: center !important; /* Vertikal zentrieren */
+    margin: 0px !important; /* Kein Außenabstand */
+}
+
+    .text-primary {
+        color: #8b4513 !important;
+        font-weight: 800 !important;
+    }
+
+    .btn-primary {
+        background-color: saddlebrown !important;
+        border-color: black;
+        border-width: 2px !important;
+    }
+
+    .bg-success {
+        background-color: #8b4513 !important;
+    }
+
+
+    .btn-outline-primary {
+        background-color: saddlebrown !important;
+        border-color: black;
+        border-width: 2px !important;
+    }
+    /* Einzelne Navigations-Elemente (li) */
+    .navbar .nav-item {
+        display: inline-block; /* Nebeneinander */
+        margin: 0; /* Kein Außenabstand */
+    }
+
+    /* Navigations-Links (a) */
+    .navbar .nav-link {
+        color: #000 !important; /* Schwarze Schrift */
+        font-weight: 500; /* Mittel-fett */
+        padding: 0.5rem 3rem !important; /* Innenabstand */
+        margin-left: 2.5rem; /* Abstand zwischen den Links */
+        border-radius: 4px; /* Abgerundete Ecken */
+        transition: background-color 0.2s; /* Sanfter Übergang beim Hover */
+        display: inline-block;
+        vertical-align: middle; /* Vertikal ausrichten */
+    }
+
+    .bg-primary {
+        background-color: #8b4513 !important;
+    }
+    /* Hover und aktiver Link: Gelber Hintergrund */
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+        background-color: #e8f48c; /* Gelber Hintergrund */
+    }
+
+    /* ===== HAUPTINHALT ===== */
+
+    /* Der Bereich mit dem Seiteninhalt */
+    .content-wrapper {
+        background-color: #e8dcc8; /* Beige Hintergrund */
+        min-height: 80vh; /* Mindestens 80% der Bildschirmhöhe */
+        padding: 2rem 1rem; /* Innenabstand */
+        position: relative; /* Für das positionierte Logo */
+    }
+
+    /* ===== LOGO AUF DER STARTSEITE (GROß UND ZENTRIERT) ===== */
+
+    /* Container für das zentrierte Logo */
+    .logo-center {
+        text-align: center; /* Inhalt zentrieren */
+        margin: 0rem 0; /* Abstand oben und unten */
+    }
+
+        /* Das große Logo auf der Startseite */
+        .logo-center img {
+            max-width: 500px; /* Maximale Breite */
+            width: 100%; /* Volle Breite im Container */
+            height: auto; /* Höhe automatisch */
+            padding-bottom: 20px; /* Abstand nach unten */
+        }
+
+    /* ===== KLEINES LOGO UNTEN RECHTS (auf allen anderen Seiten) ===== */
+
+    /* Kleines Logo unten rechts */
+    .logo-bottom-right {
+        position: fixed; /* Fixiert am Bildschirm */
+        bottom: 80px; /* Abstand von unten (über dem Footer) */
+        right: 20px; /* Abstand von rechts */
+        z-index: 100; /* Über anderen Elementen */
+    }
+
+        /* Das kleine Logo (3x kleiner als auf der Startseite) */
+        .logo-bottom-right img {
+            max-width: 166px; /* 500px ÷ 3 = ~166px */
+            width: 100%;
+            height: auto;
+            opacity: 0.9; /* Leicht transparent */
+            transition: opacity 0.3s; /* Sanfter Übergang */
+        }
+
+            /* Hover-Effekt: Logo wird voller sichtbar */
+            .logo-bottom-right img:hover {
+                opacity: 1;
+            }
+
+    /* ===== TIER-KATALOG SEITE ===== */
+
+    /* Container für die 2-spaltige Aufteilung */
+    .tier-katalog-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2 gleich große Spalten */
+        gap: 2rem; /* Abstand zwischen den Spalten */
+        margin-top: 2rem;
+    }
+
+    /* Linke Spalte: Neues Tier hinzufügen */
+    .katalog-left {
+        background-color: #e8dcc8;
+        padding: 1.5rem;
+    }
+
+        .katalog-left h2 {
+            color: #8b4513;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f4b882;
+            padding-bottom: 0.5rem;
+        }
+
+        .katalog-left h3 {
+            color: #8b4513;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+    /* Rechte Spalte: Archiv */
+    .katalog-right {
+        background-color: #e8dcc8;
+        padding: 1.5rem;
+    }
+
+        .katalog-right h2 {
+            color: #8b4513;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f4b882;
+            padding-bottom: 0.5rem;
+        }
+
+    /* Aktuelle Tiere Liste */
+    .current-animals {
+        margin-bottom: 2rem;
+    }
+
+        .current-animals .animal-table {
+            margin: 1rem 0;
+        }
+
+    /* Formular für neues Tier */
+    .new-animal-form {
+        background-color: #f5d0ae;
+        padding: 1.5rem;
+        border-radius: 25px;
+    }
+
+        .new-animal-form .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .new-animal-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .new-animal-form .form-control {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #000;
+            border-radius: 4px;
+        }
+
+        .new-animal-form button {
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+    /* Archiv Container */
+    .archive-container {
+        max-height: 600px;
+        overflow-y: auto;
+    }
+
+    .archive-table {
+        margin: 0;
+    }
+
+        .archive-table td {
+            vertical-align: middle;
+        }
+
+    /* Aktions-Buttons im Archiv */
+    .btn-action {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        margin: 0 0.25rem;
+        text-decoration: none;
+        font-size: 1.2rem;
+        transition: transform 0.2s;
+    }
+
+        .btn-action:hover {
+            transform: scale(1.2);
+        }
+
+    .btn-edit {
+        cursor: pointer;
+    }
+
+    .btn-delete {
+        cursor: pointer;
+    }
+
+    /* Archiv Zusammenfassung */
+    .archive-summary {
+        margin-top: 0rem;
+        padding: 1rem;
+        background-color: #f4b882;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    /* Keine Daten Nachricht */
+    .no-data {
+        text-align: center;
+        padding: 2rem;
+        color: #666;
+        font-style: italic;
+    }
+
+    /* ===== TABELLEN ===== */
+
+    /* Die Tier-Tabelle */
+    .animal-table {
+        background-color: #f5d0ae; /* Weißer Hintergrund */
+        margin: 0rem auto; /* Zentriert mit Abstand */
+        max-width: 1200px; /* Maximale Breite */
+        width: 100%;
+    }
+
+        /* Tabellen-Kopf (th) */
+        .animal-table th {
+            background-color: #f4b882; /* Orange Hintergrund */
+            color: #000; /* Schwarze Schrift */
+            font-weight: 700; /* Fettgedruckt */
+            padding: 0.75rem; /* Innenabstand */
+            border: 1px solid #000; /* Schwarzer Rahmen */
+        }
+
+        /* Tabellen-Zellen (td) */
+        .animal-table td {
+            background-color: #fff; /* Weißer Hintergrund */
+            padding: 0.75rem; /* Innenabstand */
+            border: 1px solid #000; /* Schwarzer Rahmen */
+        }
+
+    /* ===== BUTTONS ===== */
+
+    /* Gelber Button (Standard) */
+    .btn-zsk {
+        background-color: #e8f48c; /* Gelber Hintergrund */
+        color: #000; /* Schwarze Schrift */
+        border: 2px solid #000; /* Schwarzer Rahmen */
+        font-weight: 600; /* Fettgedruckt */
+        padding: 0.5rem 1.5rem; /* Innenabstand */
+        border-radius: 4px; /* Abgerundete Ecken */
+        cursor: pointer; /* Hand-Cursor beim Hover */
+        text-decoration: none; /* Kein Unterstrich */
+        display: inline-block;
+    }
+
+        /* Hover-Effekt für gelben Button */
+        .btn-zsk:hover {
+            background-color: #d4e070; /* Dunkleres Gelb */
+            color: #000;
+            text-decoration: none;
+        }
+
+    /* Oranger Button */
+    .btn-zsk-orange {
+        background-color: #e8f48c; /* Gelb Hintergrund Orange nicht mehr aktuell */
+        color: #000;
+        border: 2px solid #000;
+        font-weight: 600;
+        padding: 0.5rem 1.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        /* Hover-Effekt für orangen Button */
+        .btn-zsk-orange:hover {
+            background-color: #e8a468; /* Dunkleres Orange */
+            color: #000;
+        }
+
+    /* ===== FOOTER ===== */
+
+    /* Der Footer-Text am Ende der Seite */
+    .footer-text {
+        text-align: center; /* Zentriert */
+        margin-top: 2rem; /* Abstand oben */
+        padding: 0rem; /* Innenabstand */
+        font-size: 0.9rem; /* Schriftgröße */
+        color: #000; /* Schwarze Schrift */
+        display: flex;
+        align-items: center; /* Vertikal zentrieren */
+        justify-content: center; /* Horizontal zentrieren */
+    }
+
+        /* Grünes Häkchen vor dem Footer-Text */
+        .footer-text::before {
+            content: '?'; /* Häkchen-Symbol */
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-color: #5cb85c; /* Grüner Hintergrund */
+            color: white; /* Weiße Schrift */
+            border-radius: 50%; /* Rund */
+            text-align: center;
+            line-height: 20px;
+            margin-right: 10px; /* Abstand rechts */
+            font-weight: bold;
+        }
+
+    /* ===== EINGABEFELDER ===== */
+
+    /* Alle Eingabefelder */
+    .form-control {
+        border: 1px solid #000; /* Schwarzer Rahmen */
+        border-radius: 4px; /* Abgerundete Ecken */
+    }
+
+        /* Eingabefeld wenn fokussiert (angeklickt) */
+        .form-control:focus {
+            box-shadow: none; /* Kein Schatten */
+            border-color: #000; /* Schwarzer Rahmen bleibt */
+        }
+
+/* ===== ÜBERSCHRIFTEN ===== */
+
+/* Hauptüberschrift (h1) */
+h1 {
+    color: #8b4513; /* Braune Schrift */
+    font-weight: 700; /* Fettgedruckt */
+    margin-bottom: 2rem; /* Abstand unten */
+}
+
+/* ===== ERGEBNIS-BEREICH ===== */
+
+/* Container für das Berechnungsergebnis */
+.result-section {
+    margin-top: 2rem; /* Abstand oben */
+    padding: 1rem; /* Innenabstand */
+}
+
+/* ===== BUTTON-CONTAINER ===== */
+
+/* Container für die beiden Buttons auf der Startseite */
+.button-container {
+    display: flex; /* Flexbox */
+    justify-content: space-between; /* Buttons auseinander */
+    margin: 2rem auto; /* Zentriert mit Abstand */
+    max-width: 800px; /* Maximale Breite */
+}
+
+/* ===== BERECHNUNGS-FORMULAR ===== */
+
+/* Das Formular für die Umrechnung */
+.calculation-form {
+    max-width: 800px; /* Maximale Breite */
+    margin: 0 auto; /* Zentriert */
+}
+
+/* Eine Zeile im Berechnungsformular (Tier + Anzahl + Summe) */
+.animal-row {
+    display: grid; /* Grid-Layout */
+    grid-template-columns: 1fr 1fr 1fr; /* 3 gleichgroße Spalten */
+    gap: 1rem; /* Abstand zwischen Spalten */
+    align-items: center; /* Vertikal zentrieren */
+    margin-bottom: 1rem; /* Abstand unten */
+}
+
+/* Die Tier-Bezeichnung (links) */
+.animal-label {
+    font-weight: 600; /* Fettgedruckt */
+    color: #8b4513; /* Braune Schrift */
+}
+
+/* Trennlinie unter der Tabelle */
+.total-line {
+    border-bottom: 2px solid #000; /* Schwarze Linie */
+    margin-top: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+/* ===== RESPONSIVE DESIGN (für kleine Bildschirme) ===== */
+
+/* Tablets und große Smartphones (max-width: 992px) */
+@media (max-width: 992px) {
+    /* Tier-Katalog: Eine Spalte auf Tablets */
+    .tier-katalog-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* Button-Container auf Startseite untereinander */
+    .button-container {
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+
+        .button-container .btn-zsk {
+            width: 100%;
+            text-align: center;
+        }
+
+    /* Content-Wrapper kleinerer Padding */
+    .content-wrapper {
+        padding: 1.5rem 0.75rem;
+    }
+
+    /* Logo auf Startseite kleiner */
+    .logo-center img {
+        max-width: 400px;
+    }
+}
+
+/* Smartphones (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Body: Kleinerer Padding unten */
+    body {
+        padding-bottom: 20px;
+    }
+
+    /* Navbar: Kompakteres Layout */
+    .navbar {
+        padding: 0.5rem 1rem;
+    }
+
+        /* Container für Logo und Text */
+        .navbar .container-fluid {
+            gap: 0.75rem;
+        }
+
+    /* Kleinerer Firmenname */
+    .navbar-brand {
+        font-size: 0.75rem;
+        gap: 10px;
+    }
+
+    /* Kleineres Logo */
+    .logo-img {
+        height: 40px;
+    }
+
+    /* Navigation untereinander auf kleinen Screens */
+    .navbar-nav {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        margin: 0 !important;
+        gap: 0.5rem;
+    }
+
+    /* Nav-Links volle Breite */
+    .navbar .nav-link {
+        padding: 0.5rem 0.75rem !important;
+        margin-left: 0;
+        width: 100%;
+    }
+
+    /* Überschriften kleiner */
+    h1 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+    }
+
+    /* Logo auf Startseite noch kleiner */
+    .logo-center img {
+        max-width: 300px;
+        padding-bottom: 15px;
+    }
+
+    /* Tabellen: Kleinere Schrift und Padding */
+    .animal-table {
+        font-size: 0.9rem;
+    }
+
+        .animal-table th,
+        .animal-table td {
+            padding: 0.5rem;
+        }
+
+    /* Button-Container volle Breite */
+    .button-container {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0 0.5rem;
+    }
+
+    /* Buttons volle Breite */
+    .btn-zsk,
+    .btn-zsk-orange {
+        width: 100%;
+        text-align: center;
+        padding: 0.75rem 1rem;
+    }
+
+    /* Content-Wrapper */
+    .content-wrapper {
+        padding: 1rem 0.5rem;
+        min-height: 70vh;
+    }
+
+    /* Kleines Logo unten rechts noch kleiner */
+    .logo-bottom-right img {
+        max-width: 100px;
+    }
+
+    .logo-bottom-right {
+        bottom: 60px;
+        right: 10px;
+    }
+
+    /* Tier-Katalog: Eine Spalte */
+    .tier-katalog-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* Katalog-Bereiche: Kleinerer Padding */
+    .katalog-left,
+    .katalog-right {
+        padding: 1rem;
+    }
+
+    /* Formular: Kleinerer Padding */
+    .new-animal-form {
+        padding: 1rem;
+    }
+
+    /* Archiv-Container: Kleinere Höhe */
+    .archive-container {
+        max-height: 400px;
+    }
+
+    /* Berechnung Formular */
+    .calculation-form {
+        padding: 0 0.5rem;
+    }
+
+    /* Animal-Row: Kleinere Spalten */
+    .animal-row {
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .animal-label {
+        font-size: 0.9rem;
+    }
+
+    /* Form-Controls */
+    .form-control {
+        font-size: 0.9rem;
+    }
+
+    /* Edit/Delete Container */
+    .edit-container,
+    .delete-container {
+        margin: 1rem 0.5rem !important;
+        padding: 1.5rem !important;
+    }
+}
+
+/* Sehr kleine Smartphones (max-width: 480px) */
+@media (max-width: 480px) {
+    /* Navbar Brand: Noch kompakter */
+    .navbar-brand {
+        font-size: 0.65rem;
+        gap: 8px;
+    }
+
+    .brand-line-1,
+    .brand-line-2 {
+        font-size: 0.65rem;
+    }
+
+    /* Logo noch kleiner */
+    .logo-img {
+        height: 35px;
+    }
+
+    /* Navigation: Volle Breite */
+    .navbar .container-fluid {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    /* Überschriften */
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    /* Logo auf Startseite */
+    .logo-center img {
+        max-width: 250px;
+        padding-bottom: 10px;
+    }
+
+    /* Tabellen: Noch kompakter */
+    .animal-table {
+        font-size: 0.85rem;
+    }
+
+        .animal-table th,
+        .animal-table td {
+            padding: 0.4rem;
+        }
+
+    /* Buttons */
+    .btn-zsk,
+    .btn-zsk-orange {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.75rem;
+    }
+
+    /* Kleines Logo unten rechts */
+    .logo-bottom-right img {
+        max-width: 80px;
+    }
+
+    .logo-bottom-right {
+        bottom: 50px;
+        right: 5px;
+    }
+
+    /* Animal-Row: Noch kompakter */
+    .animal-row {
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 0.25rem;
+        font-size: 0.85rem;
+    }
+
+    /* Input-Felder: Kleinere Schrift */
+    .form-control {
+        font-size: 0.85rem;
+        padding: 0.4rem;
+    }
+
+    /* Archiv-Aktions-Buttons kleiner */
+    .btn-action {
+        font-size: 1rem;
+        padding: 0.2rem 0.4rem;
+    }
+
+    /* Archiv-Summary */
+    .archive-summary {
+        font-size: 0.95rem;
+        padding: 0.75rem;
+    }
+
+    /* Edit/Delete Container */
+    .edit-container,
+    .delete-container {
+        margin: 0.5rem 0.25rem !important;
+        padding: 1rem !important;
+    }
+
+    /* Footer-Text */
+    .footer-text {
+        font-size: 0.8rem;
+        margin-top: 1rem;
+    }
+
+        .footer-text::before {
+            width: 18px;
+            height: 18px;
+            line-height: 18px;
+            margin-right: 8px;
+        }
+}
+
+/* Landscape-Modus für Smartphones */
+@media (max-width: 768px) and (orientation: landscape) {
+    /* Content-Wrapper: Kleinere Min-Height im Landscape */
+    .content-wrapper {
+        min-height: 50vh;
+    }
+
+    /* Logo auf Startseite noch kleiner im Landscape */
+    .logo-center img {
+        max-width: 250px;
+    }
+
+    /* Navbar kompakter */
+    .navbar {
+        padding: 0.4rem 1rem;
+    }
+
+    /* Kleines Logo verstecken im Landscape */
+    .logo-bottom-right {
+        display: none;
+    }
+}
+
+/* Touch-Optimierungen für alle Touch-Geräte */
+@media (hover: none) and (pointer: coarse) {
+    /* Größere Touch-Targets */
+    .btn-zsk,
+    .btn-zsk-orange,
+    .btn-action {
+        min-height: 44px; /* Apple's empfohlene Mindestgröße */
+        min-width: 44px;
+    }
+
+    /* Nav-Links: Größere Touch-Bereiche */
+    .navbar .nav-link {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Form-Controls: Größere Touch-Bereiche */
+    .form-control {
+        min-height: 44px;
+    }
+
+    /* Aktions-Buttons im Archiv größer */
+    .btn-action {
+        font-size: 1.3rem;
+        padding: 0.3rem 0.6rem;
+    }
+}
+
+/* Hochauflösende Displays (Retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Schärfere Ränder */
+    .animal-table th,
+    .animal-table td {
+        border-width: 0.5px;
+    }
+
+    .btn-zsk,
+    .btn-zsk-orange {
+        border-width: 1.5px;
+    }
+}
+
+/* Print-Styles für Ausdrucke */
+@media print {
+    /* Navigation und Logo ausblenden */
+    .navbar,
+    .logo-bottom-right {
+        display: none !important;
+    }
+
+    /* Content volle Breite */
+    .content-wrapper {
+        padding: 0;
+        min-height: auto;
+    }
+
+    /* Buttons ausblenden */
+    .btn-zsk,
+    .btn-zsk-orange,
+    .btn-action {
+        display: none !important;
+    }
+
+    /* Tabellen: Schwarze Ränder */
+    .animal-table th,
+    .animal-table td {
+        border: 1px solid #000 !important;
+    }
+
+    /* Hintergrundfarben entfernen */
+    body,
+    .content-wrapper {
+        background-color: white !important;
+    }
+}

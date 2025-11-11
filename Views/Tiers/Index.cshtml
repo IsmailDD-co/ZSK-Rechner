@@ -1,0 +1,242 @@
+﻿@model IEnumerable<ZSK.Models.Tier>
+
+    @{
+  ViewData["Title"] = "Tiere Verwaltung";
+    }
+
+    <div class="container mt-5">
+        <h2 class="text-center text-success fw-bold mb-4">Tiere Verwaltung</h2>
+
+        @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>Fehler!</strong> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+        @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>Erfolg!</strong> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+        <div class="text-center alert alert-info mb-4">
+            <strong>Hinweis:</strong>
+            Die Standard-Tiere sind <strong>geschützt</strong> und können nur mit Passwort bearbeitet/gelöscht werden.
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white fw-bold">
+                Aktuelle Tiere
+            </div>
+            <div class="card-body">
+                <table class="table table-hover table-striped align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tier</th>
+                            <th>Wert (€)</th>
+                            <th>Status</th>
+                            <th>Aktionen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+   {
+     bool istGeschuetzt = item.TierId >= 1 && item.TierId <= 4;
+
+                        <tr class="table-warning" class="@(istGeschuetzt ? "table-warning" : "")">
+                            <td>@item.Name</td>
+                            <td>@item.WertInEuro €</td>
+                            <td>
+                                @if (istGeschuetzt)
+        {
+                                <span class="badge bg-warning text-dark">Geschützt</span>
+ }
+ else
+    {
+                                <span class="badge bg-success text-dark">Frei bearbeitbar</span>
+    }
+                            </td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#editModal@(item.TierId)">
+                                    Bearbeiten
+                                </button>
+                                <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal@(item.TierId)">
+                                    Löschen
+                                </button>
+                            </td>
+                        </tr>
+}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card shadow-sm p-4">
+            <h4 class="fw-bold mb-3 text-success">Neue Tiere hinzufügen</h4>
+            <p class="text-muted">Neue Tiere sind automatisch <strong>frei bearbeitbar</strong> (kein Passwort erforderlich)</p>
+
+            <form asp-action="AddNeueTiere" method="post">
+                @Html.AntiForgeryToken()
+                <div id="tierContainer">
+                    <div class="row mb-3 align-items-center tierRow">
+                        <div class="col-md-5">
+                            <input type="text" name="neueTiere[0].Name" class="form-control" placeholder="Tiername" required />
+                        </div>
+                        <div class="col-md-5">
+                            <input asp-for-type="number" name="neueTiere[0].WertInEuro" class="form-control" placeholder="Wert in €" step="0.01" min="0" required />
+                        </div>
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-secondary w-100" onclick="addTierRow()">+ Tier</button>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success btn-lg w-100 mt-3">Alle hinzufügen</button>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary btn-lg ms-2">Zurück</a>
+            </form>
+        </div>
+    </div>
+    @foreach (var item in Model)
+{
+    bool istGeschuetzt = item.TierId >= 1 && item.TierId <= 4;
+
+    <div class="modal fade" id="editModal@(item.TierId)" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header @(istGeschuetzt ? "bg-warning" : "bg-primary text-white")">
+                    <h5 class="modal-title">
+                        Tier bearbeiten: @item.Name
+                    </h5>
+                    <button type="button" class="btn-close @(istGeschuetzt ? "" : "btn-close-white")" data-bs-dismiss="modal"></button>
+                </div>
+                <form asp-action="EditTier" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-body">
+                        <input type="hidden" name="id" value="@item.TierId" />
+
+                        @if (istGeschuetzt)
+  {
+                        <div class="alert alert-warning">
+                            <strong>Geschütztes Tier (ID @item.TierId)</strong><br />
+                            Passwort erforderlich für die Bearbeitung!
+                        </div>
+      }
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tiername</label>
+                            <input type="text" name="name" value="@item.Name" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Wert (€)</label>
+                            <input asp-for-type="number" name="wert" value="@item.WertInEuro" class="form-control" step="0.01" required />
+                        </div>
+
+                        @if (istGeschuetzt)
+        {
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-danger">Passwort erforderlich</label>
+                            <input type="password" name="passkey" class="form-control" placeholder="Geheimen Code eingeben" required autocomplete="off" />
+                        </div>
+         }
+ else
+    {
+                        <div class="alert alert-success">
+                            Kein Passwort erforderlich - Frei bearbeitbar
+                        </div>
+                        <input type="hidden" name="passkey" value="" />
+   }
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                        <button type="submit" class="btn btn-warning">Speichern</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+    @foreach (var item in Model)
+{
+    bool istGeschuetzt = item.TierId >= 1 && item.TierId <= 4;
+
+    <div class="modal fade" id="deleteModal@(item.TierId)" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold">
+                        Tier löschen?
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form asp-action="DeleteTier" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-body">
+                        @if (istGeschuetzt)
+{
+                        <div class="alert alert-warning">
+                            <strong>Geschütztes Tier (ID @item.TierId)</strong><br />
+                            Passwort erforderlich zum Löschen!
+                        </div>
+    }
+
+                        <p class="text-muted">
+                            Du möchtest <strong class="text-danger">@item.Name</strong> wirklich löschen?
+                        </p>
+
+                        <input type="hidden" name="id" value="@item.TierId" />
+
+                        @if (istGeschuetzt)
+ {
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-danger">Passwort erforderlich</label>
+                            <input type="password" name="passkey" class="form-control" placeholder="Geheimen Code eingeben" required autocomplete="off" />
+                        </div>
+  }
+      else
+    {
+                        <div class="alert alert-success">
+                            Kein Passwort erforderlich - Frei löschbar
+                        </div>
+                        <input type="hidden" name="passkey" value="" />
+    }
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                        <button type="submit" class="btn btn-danger">Endgültig löschen</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+    @section Scripts {
+        <script>
+            let tierCounter = 1;
+
+            function addTierRow() {
+                const container = document.getElementById('tierContainer');
+                const newRow = document.createElement('div');
+                newRow.className = 'row mb-3 align-items-center tierRow';
+                newRow.innerHTML = `
+                         <div class="col-md-5">
+                     <input type="text" name="neueTiere[${tierCounter}].Name" class="form-control" placeholder="Tiername" required />
+                     </div>
+                       <div class="col-md-5">
+                    <input type="number" name="neueTiere[${tierCounter}].WertInEuro" class="form-control" placeholder="Wert in €" step="0.01" min="0" required />
+                            </div>
+                 <div class="col-md-2">
+                  <button type="button" class="btn btn-danger w-100" onclick="removeTierRow(this)">Entfernen</button>
+                    </div>
+                        `;
+                container.appendChild(newRow);
+                tierCounter++;
+            }
+
+            function removeTierRow(button) {
+                button.closest('.tierRow').remove();
+            }
+        </script>
+    }

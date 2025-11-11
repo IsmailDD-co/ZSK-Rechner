@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Tiere → Euro";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success">Tiere in Euro umrechnen</h2>
+        <p class="text-muted">Gib die Anzahl jeder Tierart ein, um den Gesamtbetrag in Euro zu sehen.</p>
+    </div>
+
+    <form method="post" class="card shadow p-4 mx-auto" style="max-width: 600px;">
+        @foreach (var tier in (List<ZSK.Models.Tier>)ViewBag.Tiere)
+        {
+        <div class="mb-3 row align-items-center">
+            <label class="col-sm-6 col-form-label fw-semibold">@tier.Name (@tier.WertInEuro €)</label>
+            <div class="col-sm-6">
+                <input type="number" name="eingabeTiere[@tier.Name]" class="form-control" value="@(ViewBag.Eingabe != null && ((Dictionary<string, int>)ViewBag.Eingabe).ContainsKey(tier.Name) ? ((Dictionary<string, int>)ViewBag.Eingabe)[tier.Name] : 0)" min="0" />
+            </div>
+        </div>
+        }
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success btn-lg px-4">Berechnen</button>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary btn-lg ms-2">Zurück</a>
+        </div>
+    </form>
+
+    @if (ViewBag.Total != null)
+    {
+    <div class="card shadow p-4 mt-4 text-center">
+        <h4 class="fw-bold text-primary">Gesamtbetrag: @ViewBag.Total €</h4>
+    </div>
+    }
+</div>

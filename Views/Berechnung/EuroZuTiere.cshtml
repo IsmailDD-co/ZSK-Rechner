@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Euro zu Tiere";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success">
+            Euro in Tiere umrechnen
+        </h2>
+        <p class="text-muted">Gib einen Betrag in Euro ein und sieh, wie viele Tiere du dafür bekommst </p>
+    </div>
+
+    <form method="post" class="card shadow-sm p-4 mx-auto" style="max-width: 500px;">
+        <div class="mb-3">
+            <label for="betrag" class="form-label fw-semibold">Betrag (€)</label>
+            <input asp-for-type="number" step="0.01" name="betrag" id="betrag" class="form-control form-control-lg"
+                   value="@(ViewBag.Betrag ?? "")" placeholder="z. B. 10000" required />
+            @if (!ViewData.ModelState.IsValid)
+         {
+            <div class="text-danger mt-2">
+                @Html.ValidationMessage("betrag")
+            </div>
+  }
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success btn-lg px-4"><i class="bi bi-calculator"></i>Umrechnen</button>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary btn-lg ms-2">Zurück</a>
+        </div>
+    </form>
+
+    @if (ViewBag.Ergebnis != null)
+    {
+    <div class="mt-5">
+        <div class="card shadow p-4">
+            <h4 class="text-center text-success fw-bold mb-4">
+                Ergebnis für <span class="text-primary">@ViewBag.Betrag €</span>:
+            </h4>
+
+            <table class="table table-hover align-middle">
+                <thead class="table-success">
+                    <tr>
+                        <th class="text-center">Tier</th>
+                        <th class="text-center">Anzahl</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in (Dictionary<string, int>)ViewBag.Ergebnis)
+                        {
+                            if (item.Key == "Restbetrag (€)")
+                            {
+                    <tr class="table-warning fw-bold text-center">
+                        <td>Restbetrag</td>
+                        <td>@item.Value €</td>
+                    </tr>
+                            }
+                            else
+                            {
+                    <tr class="text-center">
+                        <td>@item.Key</td>
+                        <td>@item.Value</td>
+                    </tr>
+                            }
+                        }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    }
+</div>

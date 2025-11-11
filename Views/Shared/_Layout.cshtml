@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true" />
+    <title>@ViewData["Title"] - ZSK GmbH</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ZSK.styles.css" asp-append-version="true" />
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('zsk-theme-preference');
+            const theme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+            if (theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+        })();
+    </script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/zsk_logo.png" alt="ZSK Logo Header" class="logo-img">
+                    <div class="brand-text-wrapper">
+                        <span class="brand-line-1">ZIEGEN-SCHAFE-KUH</span>
+                        <span class="brand-line-2">GmbH & CO.KG</span>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a asp-area="" asp-controller="Tiers" asp-action="Index"
+                               class="btn btn-outline-primary btn-sm fw-bold px-4 py-2">
+                                Tiere Katalog
+                            </a>
+                        </li>
+                    </ul>
+                    <button id="theme-toggle" class="btn btn-sm btn-outline-secondary ms-auto" type="button" aria-label="Toggle Dark Mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            &copy; Powered by Dede
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const theme = document.documentElement.getAttribute('data-theme') || 'light';
+            const centerLogoImg = document.querySelector('.logo-center-img');
+            if (centerLogoImg && theme === 'dark') {
+                centerLogoImg.src = '/images/dark_logo.png';
+                centerLogoImg.alt = 'ZSK Logo Dark';
+            }
+        })();
+    </script>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
