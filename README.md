@@ -1,17 +1,28 @@
-# ZSK-Rechner 🐐🐑🐄
+# ZSK-Rechner
 
-A playful **ASP.NET Core MVC (.NET 8)** web application that converts values between **Ziege (goat)**, **Schaf (sheep)** and **Kuh (cow)** — a fictional currency system inspired by a learning project during my training as *Fachinformatiker für Anwendungsentwicklung*.
+Webanwendung, die Geldbeträge in Tiere umrechnet und umgekehrt (ZSK: Ziege, Schaf, Kuh).
+Übungsprojekt aus meiner Umschulung zum Fachinformatiker für Anwendungsentwicklung, um MVC, Formulare und Datenbankzugriff mit ASP.NET Core zu lernen.
 
-## 💡 Project Idea
-The ZSK-Rechner was created as a practice project to understand data flow, MVC structure, and form handling in ASP.NET Core.  
-It simulates a small “exchange rate calculator” between three symbolic currencies:  
-- 🐐 1 Ziege = 3 Schafe  
-- 🐑 1 Schaf = 2 Kühe  
-- 🐄 etc. (adjustable in code)
+## Funktionen
 
-## 🛠️ Tech Stack
-- ASP.NET Core MVC (.NET 8)
-- C#
-- Razor Views
-- Bootstrap 5
-- Visual Studio 2022
+- Euro in Tiere und Tiere in Euro umrechnen
+- Tiere und ihre Werte verwalten
+- Die vier Standardtiere sind durch einen Passkey vor Änderungen geschützt
+
+## Technik
+
+- C#, ASP.NET Core MVC, .NET 8
+- Entity Framework Core mit SQL Server (LocalDB)
+- Razor Views, Bootstrap 5
+
+## Starten
+
+Voraussetzung: .NET 8 SDK, SQL Server LocalDB und das Werkzeug `dotnet-ef`.
+
+```bash
+dotnet user-secrets set "TierPasskey" "<eigener Passkey>"
+dotnet ef database update
+dotnet run
+```
+
+Ohne gesetzten Passkey bleiben die Standardtiere gesperrt, alles andere funktioniert normal.
